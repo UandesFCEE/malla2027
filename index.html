@@ -24,6 +24,7 @@
   .m-eyebrow { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #D6D1CA; font-weight: 700; margin-bottom: 10px; }
   .m-title { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: clamp(24px, 3.4vw, 36px); margin: 0; letter-spacing: -0.01em; }
   .m-subtitle { margin-top: 10px; font-size: 14.5px; color: #B9C2CB; max-width: 780px; line-height: 1.5; }
+  .m-disclaimer { margin-top: 14px; font-size: 12.5px; color: #E7E2DC; max-width: 780px; line-height: 1.5; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 10px 14px; }
   .m-logo-lockup { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
   .m-logo-text { display: flex; flex-direction: column; line-height: 1.3; border-left: 1px solid rgba(214,209,202,0.5); padding-left: 12px; }
   .m-logo-uni { font-size: 14px; font-weight: 700; color: #FFFFFF; }
@@ -67,6 +68,7 @@
   .m-panel-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
   .m-panel-heading-row .m-panel-heading { margin-bottom: 0; }
   .m-old-panel-instructions { font-size: 11.5px; color: #758592; margin: 4px 0 12px; line-height: 1.4; }
+  .m-ingles-legend { font-size: 11px; color: #758592; margin-top: 12px; line-height: 1.5; padding: 10px 14px; background: #E7E2DC; border-radius: 8px; border: 1px solid #D6D1CA; }
   .m-mark-all-group { display: flex; gap: 6px; }
   .m-mark-all-btn { font-size: 12px; font-weight: 700; background: #243746; border: none; color: #FFFFFF; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
   .m-mark-all-btn:hover { background: #131E29; }
@@ -247,7 +249,7 @@
     6: [
       { id: "iaaplicada", name: "Inteligencia Artificial Aplicada", cred: 5, track: "analytics" },
       { id: "estrategnego", name: "Estrategia para los Negocios", cred: 5, track: "empresarial" },
-      { id: "ingles1", name: "Inglés Profesional 1", cred: 5, track: "ingles" },
+      { id: "ingles1", name: "Inglés Profesional 1", cred: 5, track: "ingles", note: "Requiere certificación de nivel B1 (acreditable con Inglés I + Inglés II)" },
       { id: "datastory", name: "Data Storytelling", cred: 4, track: "habilidades" },
     ],
     7: [
@@ -279,80 +281,80 @@
     macrofinanzas: {
       label: "Macroeconomía y Finanzas",
       5: [
-        { id: "mf_finscorp", name: "Finanzas Corporativas", cred: 5, track: "discA" },
-        { id: "mf_macrorealcrec", name: "Macroeconomía Real y Crecimiento", cred: 5, track: "discB", note: "(*) Cohorte 2025: cursar Política Económica en su reemplazo" },
+        { id: "mf_macrorealcrec", name: "Macroeconomía Real y Crecimiento", cred: 5, track: "discA", specNum: 1, note: "(*) Cohorte 2025: cursar Política Económica en su reemplazo" },
+        { id: "mf_finscorp", name: "Finanzas Corporativas", cred: 5, track: "discB", specNum: 2 },
       ],
       6: [
-        { id: "mf_metcuant", name: "Métodos Cuantitativos para Macroeconomía y Finanzas", cred: 5, track: "discA" },
-        { id: "mf_teorinv", name: "Teoría de Inversiones", cred: 5, track: "discB" },
+        { id: "mf_analfin", name: "Análisis Financiero para la Toma de Decisiones", cred: 5, track: "discA", specNum: 3 },
+        { id: "mf_metcuant", name: "Métodos Cuantitativos para Macroeconomía y Finanzas", cred: 5, track: "discB", specNum: 4 },
       ],
       7: [
-        { id: "mf_bancaciclos", name: "Banca y Ciclos Económicos", cred: 5, track: "discA" },
-        { id: "mf_macromon", name: "Macroeconomía Monetaria y Fluctuaciones", cred: 5, track: "discB" },
+        { id: "mf_teorinv", name: "Teoría de Inversiones", cred: 5, track: "discA", specNum: 5 },
+        { id: "mf_macromon", name: "Macroeconomía Monetaria y Fluctuaciones", cred: 5, track: "discB", specNum: 6 },
       ],
       8: [
-        { id: "mf_analfin", name: "Análisis Financiero para la Toma de Decisiones", cred: 5, track: "discA" },
-        { id: "mf_finintl", name: "Finanzas Internacionales y Derivados", cred: 5, track: "discB" },
+        { id: "mf_bancaciclos", name: "Banca y Ciclos Económicos", cred: 5, track: "discA", specNum: 7 },
+        { id: "mf_finintl", name: "Finanzas Internacionales y Derivados", cred: 5, track: "discB", specNum: 8 },
       ],
       9: [{ id: "mf_capstone", name: "Capstone Macroeconomía y Finanzas", cred: 7, track: "discA" }],
     },
     economia: {
       label: "Economía",
       5: [
-        { id: "ec_equilibrio", name: "Equilibrio General y Teoría del Bienestar", cred: 5, track: "discA" },
-        { id: "ec_orgindustrial", name: "Organización Industrial", cred: 5, track: "discB" },
+        { id: "ec_macrorealcrec", name: "Macroeconomía Real y Crecimiento", cred: 5, track: "discA", specNum: 1, note: "(*) Cohorte 2025: cursar Banca y Ciclos Económicos en su reemplazo" },
+        { id: "ec_orgindustrial", name: "Organización Industrial", cred: 5, track: "discB", specNum: 2 },
       ],
       6: [
-        { id: "ec_infcausal", name: "Inferencia Causal y Microeconomía Aplicada", cred: 5, track: "discA" },
-        { id: "ec_topmicro", name: "Tópicos en Microeconomía Aplicada", cred: 5, track: "discB" },
+        { id: "ec_infcausal", name: "Inferencia Causal y Microeconomía Aplicada", cred: 5, track: "discA", specNum: 3 },
+        { id: "ec_equilibrio", name: "Equilibrio General y Teoría del Bienestar", cred: 5, track: "discB", specNum: 4 },
       ],
       7: [
-        { id: "ec_competencia", name: "Competencia y Mercados", cred: 5, track: "discA" },
-        { id: "ec_macrorealcrec", name: "Macroeconomía Real y Crecimiento", cred: 5, track: "discB", note: "(*) Cohorte 2025: cursar Banca y Ciclos Económicos en su reemplazo" },
+        { id: "ec_competencia", name: "Competencia y Mercados", cred: 5, track: "discA", specNum: 5 },
+        { id: "ec_macromon", name: "Macroeconomía Monetaria y Fluctuaciones", cred: 5, track: "discB", specNum: 6 },
       ],
       8: [
-        { id: "ec_macromon", name: "Macroeconomía Monetaria y Fluctuaciones", cred: 5, track: "discA" },
-        { id: "ec_politeco", name: "Política Económica", cred: 5, track: "discB" },
+        { id: "ec_topmicro", name: "Tópicos en Microeconomía Aplicada", cred: 5, track: "discA", specNum: 7 },
+        { id: "ec_politeco", name: "Política Económica", cred: 5, track: "discB", specNum: 8 },
       ],
       9: [{ id: "ec_capstone", name: "Capstone Economía", cred: 7, track: "discA" }],
     },
     marketing: {
       label: "Marketing y Data Analytics",
       5: [
-        { id: "mk_mktdigital", name: "Marketing Digital", cred: 5, track: "discA" },
-        { id: "mk_research", name: "Marketing Research", cred: 5, track: "discB" },
+        { id: "mk_research", name: "Marketing Research", cred: 5, track: "discA", specNum: 1 },
+        { id: "mk_mktdigital", name: "Marketing Digital", cred: 5, track: "discB", specNum: 2 },
       ],
       6: [
-        { id: "mk_estratventas", name: "Estrategia de Ventas", cred: 5, track: "discA" },
-        { id: "mk_metcuant", name: "Métodos Cuantitativos para Marketing", cred: 5, track: "discB" },
+        { id: "mk_metcuant", name: "Métodos Cuantitativos para Marketing", cred: 5, track: "discA", specNum: 3 },
+        { id: "mk_estratventas", name: "Estrategia de Ventas", cred: 5, track: "discB", specNum: 4 },
       ],
       7: [
-        { id: "mk_consumerbeh", name: "Consumer Behavior", cred: 5, track: "discA" },
-        { id: "mk_modelosdec", name: "Modelos de Decisión", cred: 5, track: "discB" },
+        { id: "mk_consumerbeh", name: "Consumer Behavior", cred: 5, track: "discA", specNum: 5 },
+        { id: "mk_modelosdec", name: "Modelos de Decisión", cred: 5, track: "discB", specNum: 6 },
       ],
       8: [
-        { id: "mk_comintegradas", name: "Comunicaciones Integradas de Marketing", cred: 5, track: "discA" },
-        { id: "mk_estratprecios", name: "Estrategia de Precios", cred: 5, track: "discB" },
+        { id: "mk_estratprecios", name: "Estrategia de Precios", cred: 5, track: "discA", specNum: 7 },
+        { id: "mk_comintegradas", name: "Comunicaciones Integradas de Marketing", cred: 5, track: "discB", specNum: 8 },
       ],
       9: [{ id: "mk_capstone", name: "Capstone Marketing", cred: 7, track: "discA" }],
     },
     estrategianegocios: {
       label: "Estrategia y Negocios",
       5: [
-        { id: "en_innovacion", name: "Innovación y Emprendimiento", cred: 5, track: "discA" },
-        { id: "en_poderinfl", name: "Poder e Influencia Organizacional", cred: 5, track: "discB" },
+        { id: "en_innovacion", name: "Innovación y Emprendimiento", cred: 5, track: "discA", specNum: 1 },
+        { id: "en_poderinfl", name: "Poder e Influencia Organizacional", cred: 5, track: "discB", specNum: 2 },
       ],
       6: [
-        { id: "en_gestionop", name: "Gestión de Operaciones", cred: 5, track: "discA" },
-        { id: "en_gestiontal", name: "Gestión del Talento", cred: 5, track: "discB" },
+        { id: "en_gestiontal", name: "Gestión del Talento", cred: 5, track: "discA", specNum: 3 },
+        { id: "en_gestionop", name: "Gestión de Operaciones", cred: 5, track: "discB", specNum: 4 },
       ],
       7: [
-        { id: "en_disenocambio", name: "Diseño y Cambio Organizacional", cred: 5, track: "discA" },
-        { id: "en_orgdigital", name: "Organización Digital", cred: 5, track: "discB" },
+        { id: "en_disenocambio", name: "Diseño y Cambio Organizacional", cred: 5, track: "discA", specNum: 5 },
+        { id: "en_orgdigital", name: "Organización Digital", cred: 5, track: "discB", specNum: 6 },
       ],
       8: [
-        { id: "en_controlestrat", name: "Control Estratégico", cred: 5, track: "discA" },
-        { id: "en_estratglobal", name: "Estrategia Global", cred: 5, track: "discB" },
+        { id: "en_estratglobal", name: "Estrategia Global", cred: 5, track: "discA", specNum: 7 },
+        { id: "en_controlestrat", name: "Control Estratégico", cred: 5, track: "discB", specNum: 8 },
       ],
       9: [{ id: "en_capstone", name: "Capstone Estrategia", cred: 7, track: "discA" }],
     },
@@ -371,7 +373,7 @@
     // --- Economía ---
     ec_macrorealcrec: { rec2025: 8 },
     ec_topmicro: { rec2025: 7 },
-    ec_competencia: { rec2025: 6 },
+    ec_equilibrio: { rec2025: 5 },
     ec_macromon: { rec2025: 6 },
     // --- Estrategia y Negocios ---
     en_orgdigital: { rec2025: 8 },
@@ -399,21 +401,24 @@
     minor2: { rec2025: 6, requiereNoConvalidado: true },
     penglobal: { rec2025: 6, requiereNoConvalidado: true },
     propmarca: { rec2025: 5, rec2026: 3, requiereNoConvalidado: true },
+    contab1: { rec2025: 1, rec2026: 1, requiereNoConvalidado: true },
     mktg1: { rec2025: 4, requiereNoConvalidado: true },
     macroecon: { rec2025: 4, requiereNoConvalidado: true },
     finanzas: { rec2025: 3, requiereNoConvalidado: true },
-    algebra: { rec2026: 2, requiereNoConvalidado: true },
+    algebra: { rec2025: 2, rec2026: 2, requiereNoConvalidado: true },
+    optim: { rec2025: 3, requiereNoConvalidado: true },
+    penscrit: { rec2025: 1, rec2026: 1, requiereNoConvalidado: true },
     contab2: { rec2025: 2, rec2026: 2, requiereNoConvalidado: true },
-    topecon: { rec2025: 3, requiereNoConvalidado: true },
-    grandeslibros: { rec2026: 1, requiereNoConvalidado: true },
+    grandeslibros: { rec2025: 2, rec2026: 2, requiereNoConvalidado: true },
+    antropo: { rec2025: 2, rec2026: 2, requiereNoConvalidado: true },
     estrategnego: { rec2025: 5 },
-    electivo3: { rec2025: { macrofinanzas: 8, economia: 3, marketing: 3, estrategianegocios: 3 }, requiereNoConvalidado: true },
+    electivo3: { rec2025: { macrofinanzas: 8, economia: 4, marketing: 4, estrategianegocios: 4 }, rec2026: 8, requiereNoConvalidado: true },
     electivo1: { rec2025: { macrofinanzas: 5, economia: 6, marketing: 6, estrategianegocios: 6 }, requiereNoConvalidado: true },
     electivo2: { rec2025: { macrofinanzas: 6, economia: 8, marketing: 8, estrategianegocios: 8 }, rec2026: 8, requiereNoConvalidado: true },
-    electivo4: { rec2025: 3, rec2026: 1, requiereNoConvalidado: true },
-    progia: { rec2026: 3, requiereNoConvalidado: true },
-    feyrazon: { rec2026: 4, requiereNoConvalidado: true },
-    evbasdat: { rec2026: 5, requiereNoConvalidado: true },
+    electivo4: { rec2025: 1, rec2026: 1, requiereNoConvalidado: true },
+    progia: { rec2025: 3, rec2026: 3, requiereNoConvalidado: true },
+    feyrazon: { rec2025: 3, rec2026: 4, requiereNoConvalidado: true },
+    evbasdat: { rec2025: 4, rec2026: 5, requiereNoConvalidado: true },
     iaaplicada: { rec2025: 8, rec2026: 7, requiereNoConvalidado: true },
     datastory: { rec2025: 8, rec2026: 8, requiereNoConvalidado: true },
   };
@@ -430,7 +435,7 @@
     I: [
       { id: "old_calc1", name: "Cálculo I", code: "MAD1104", cred: 5, target: "calc1" },
       { id: "old_contab1", name: "Contabilidad I", code: "ADM1108", cred: 5, target: "contab1" },
-      { id: "old_da1", name: "Data Analytics I", code: "ADM1106", cred: 5, target: { byMencion: { macrofinanzas: "electivo4" }, default: "electivo3" } },
+      { id: "old_da1", name: "Data Analytics I", code: "ADM1106", cred: 5, target: "electivo4" },
       { id: "old_introecon", name: "Introducción a la Economía", code: "ADM1107", cred: 5, target: "introecon" },
       { id: "old_fundempr", name: "Fund. del Emprend. y la Innovación", code: "ADM1010", cred: 5, target: "management" },
       { id: "old_penscrit", name: "Pensamiento Crítico en Economía", code: "ADM1109", cred: 5, target: "penscrit" },
@@ -440,14 +445,14 @@
       { id: "old_antropo", name: "Antropología", code: "ADM1801", cred: 3, target: "antropo" },
       { id: "old_calc2", name: "Cálculo II", code: "MAD1201", cred: 5, target: "calc2" },
       { id: "old_contab2", name: "Contabilidad II", code: "ADM1204", cred: 5, target: "contab2" },
-      { id: "old_ingles1", name: "Inglés I", code: "ADM1012", cred: 3, target: "certificacion", note: "Junto con Inglés II, en conjunto acreditan nivel B1" },
+      { id: "old_ingles1", name: "Inglés I", code: "ADM1012", cred: 3, target: "certificacion", note: "Junto con Inglés II, en conjunto acreditan nivel B1 (necesario para cursar Inglés Profesional 1)" },
       { id: "old_micro1", name: "Introducción a la Microeconomía", code: "ADM1203", cred: 5, target: "microecon" },
       { id: "old_peg1", name: "PEG 1", code: "—", cred: 3, target: "grandeslibros" },
     ],
     III: [
       { id: "old_teo1", name: "Teología I", code: "FRM1100", cred: 3, target: "feyrazon" },
       { id: "old_analfin", name: "Análisis Financiero", code: "ADM2130", cred: 5, target: "finanzas" },
-      { id: "old_ingles2", name: "Inglés II", code: "ADM2013", cred: 3, target: "certificacion", note: "Junto con Inglés I, en conjunto acreditan nivel B1" },
+      { id: "old_ingles2", name: "Inglés II", code: "ADM2013", cred: 3, target: "certificacion", note: "Junto con Inglés I, en conjunto acreditan nivel B1 (necesario para cursar Inglés Profesional 1)" },
       { id: "old_optim", name: "Optimización", code: "ADM2111", cred: 5, target: "optim" },
       { id: "old_estad1", name: "Estadísticas I", code: "ADM2100", cred: 5, target: "probdat" },
       { id: "old_da2", name: "Data Analytics II", code: "ADM2122", cred: 5, target: "progia" },
@@ -459,8 +464,8 @@
         name: "Valoración de Empresas y Proyectos",
         code: "ADM2250",
         cred: 5,
-        target: { byMencion: { macrofinanzas: "mf_finscorp" }, default: "electivo4" },
-        note: "Finanzas Corporativas en Macrofinanzas; Electivo 4 en otras menciones",
+        target: { byMencion: { macrofinanzas: "mf_finscorp" }, default: "electivo3" },
+        note: "Finanzas Corporativas en Macrofinanzas; Electivo 3 en otras menciones",
       },
       { id: "old_micro1ecn", name: "Microeconomía I", code: "ECN2230", cred: 5, target: "topecon" },
       { id: "old_da3", name: "Data Analytics III", code: "ADM2220", cred: 5, target: "evbasdat" },
@@ -471,7 +476,7 @@
     ],
     V: [
       { id: "old_econometria", name: "Econometría", code: "ADM3110", cred: 5, target: "econometria" },
-      { id: "old_micro2", name: "Microeconomía II", code: "ECN3130", cred: 5, target: "electivo3" },
+      { id: "old_micro2", name: "Microeconomía II", code: "ECN3130", cred: 5, target: "electivo2" },
       { id: "old_ingles3", name: "Inglés III", code: "ADM3030", cred: 3, target: "pairedIngles1" },
       {
         id: "old_macro2",
@@ -650,19 +655,40 @@
     // luego Electivos de Especialidad, luego el resto de las tarjetas.
     Object.keys(grid).forEach((groupId) => {
       Object.keys(grid[groupId]).forEach((col) => {
-        const colNum = Number(col);
-        const isSpecRange = colNum >= 5 && colNum <= 8;
         grid[groupId][col] = grid[groupId][col]
           .map((c, i) => {
-            const isSpec = isSpecRange && (c.track === "discA" || c.track === "discB");
+            const isSpec = !!c.specNum;
             const isElectivo = GENERIC_ELECTIVE_IDS.includes(c.id);
-            const priority = isSpec ? 0 : isElectivo ? 1 : 2;
+            const priority = isSpec ? 2 : isElectivo ? 1 : 0;
             return { c, i, priority };
           })
           .sort((a, b) => a.priority - b.priority || a.i - b.i)
           .map((x) => x.c);
       });
     });
+    // Alinear verticalmente las tarjetas de "Especialización" entre los
+    // semestres V al VIII: se rellena con espaciadores invisibles para que
+    // todas empiecen en la misma altura, sin importar cuántas tarjetas
+    // (curso común / electivo) haya antes en cada semestre.
+    if (grid["discipEspecifica"]) {
+      const specCols = [5, 6, 7, 8].filter((c) => grid["discipEspecifica"][c]);
+      let maxBefore = 0;
+      specCols.forEach((c) => {
+        const beforeCount = grid["discipEspecifica"][c].filter((x) => !x.specNum).length;
+        if (beforeCount > maxBefore) maxBefore = beforeCount;
+      });
+      specCols.forEach((c) => {
+        const arr = grid["discipEspecifica"][c];
+        const beforeCount = arr.filter((x) => !x.specNum).length;
+        const gap = maxBefore - beforeCount;
+        if (gap > 0) {
+          const specStartIdx = arr.findIndex((x) => x.specNum);
+          const insertAt = specStartIdx === -1 ? arr.length : specStartIdx;
+          const spacers = Array.from({ length: gap }, (_, i) => ({ id: `__spacer_${c}_${i}`, spacer: true }));
+          arr.splice(insertAt, 0, ...spacers);
+        }
+      });
+    }
     return grid;
   }
   function toRoman(n) {
@@ -848,7 +874,7 @@
           courses.forEach((course) => {
             const status = getNewStatus(course.id);
             const colors = STATUS_COLORS[status];
-            const specNum = SPEC_NUMBER_MAP[k] && (course.track === "discA" ? SPEC_NUMBER_MAP[k].discA : course.track === "discB" ? SPEC_NUMBER_MAP[k].discB : null);
+            const specNum = course.specNum || null;
             const displayName = specNum ? `Especialización ${toRoman(specNum)} (${course.name})` : course.name;
             const sourceTxt = status === "convalidado" && convalidatedSource[course.id] ? ` — (${esc(convalidatedSource[course.id])})` : "";
             semTotal += course.cred;
@@ -1081,6 +1107,7 @@
           </div>
           <h1 class="m-title">Simulador de malla 2027</h1>
           <div class="m-subtitle">${state.mallaView !== "2027" ? "Marca los cursos aprobados a la izquierda y a la derecha se desplegará tu malla 2027 con las homologaciones aplicadas." : ""}</div>
+          ${state.mallaView !== "2027" ? `<div class="m-disclaimer">⚠️ Esta es una <strong>simulación referencial</strong>. Es importante validar siempre la información con los documentos oficiales compartidos por la Facultad antes de tomar decisiones sobre tu malla.</div>` : ""}
         </div>
       </div>
 
@@ -1214,6 +1241,7 @@
       columnKeys.forEach((k) => {
         const courses = grid[g.id][k] || [];
         courses.forEach((course) => {
+          if (course.spacer) return;
           columnTotals[k] += course.cred;
           const st = getNewStatus(course.id);
           if (st === "aprobado" || st === "convalidado") columnDone[k] += course.cred;
@@ -1248,7 +1276,7 @@
                     const status = getNewStatus(course.id);
                     const editable = false;
                     const colors = STATUS_COLORS[status];
-                    const specNum = SPEC_NUMBER_MAP[k] && (course.track === "discA" ? SPEC_NUMBER_MAP[k].discA : course.track === "discB" ? SPEC_NUMBER_MAP[k].discB : null);
+                    const specNum = course.specNum || null;
                     const electivoMatch = /^Electivo de Especialidad (\d+)$/.exec(course.name);
                     const displayNameHtml = specNum
                       ? `Especialización ${toRoman(specNum)}<br><span class="m-grid-card-specname">${esc(course.name)}</span>`
@@ -1264,7 +1292,7 @@
                       return `
                       <button type="button" class="m-grid-card narrow${cardTypeClass}" data-new-id="${course.id}" data-editable="${editable ? "1" : "0"}"
                         style="background:${colors.bg};border-color:${colors.border};cursor:${editable ? "pointer" : "default"}${cardTypeStyle}">
-                        <span class="m-status-pill" style="background:${status === "pendiente" ? "transparent" : colors.pill};border-color:${colors.pill};color:${status === "pendiente" ? colors.text : "#fff"}">${STATUS_LABEL[status]}</span>
+                        ${state.mallaView !== "2027" ? `<span class="m-status-pill" style="background:${status === "pendiente" ? "transparent" : colors.pill};border-color:${colors.pill};color:${status === "pendiente" ? colors.text : "#fff"}">${STATUS_LABEL[status]}</span>` : ""}
                         <span class="m-grid-card-name">${esc(displayNamePlain)} — ${course.cred} SCT</span>
                       </button>`;
                     }
@@ -1273,9 +1301,9 @@
                       style="background:${colors.bg};border-color:${colors.border};cursor:${editable ? "pointer" : "default"}${cardTypeStyle}">
                       <div class="m-grid-card-top">
                         <span class="m-grid-card-name">${displayNameHtml}</span>
-                        <span class="m-status-pill" style="background:${status === "pendiente" ? "transparent" : colors.pill};border-color:${colors.pill};color:${status === "pendiente" ? colors.text : "#fff"}">${STATUS_LABEL[status]}</span>
+                        ${state.mallaView !== "2027" ? `<span class="m-status-pill" style="background:${status === "pendiente" ? "transparent" : colors.pill};border-color:${colors.pill};color:${status === "pendiente" ? colors.text : "#fff"}">${STATUS_LABEL[status]}</span>` : ""}
                       </div>
-                      ${course.note ? `<div class="m-grid-card-note">${esc(course.note)}</div>` : ""}
+                      ${course.note && !(specNum && state.mallaView !== "2025") ? `<div class="m-grid-card-note">${esc(course.note)}</div>` : ""}
                       ${sourceNote}
                       <div class="m-grid-card-meta"><span>${course.cred} SCT</span></div>
                     </button>`;
@@ -1288,10 +1316,15 @@
           }).join("")}
           <div class="m-grid-total-label">Total SCT<div class="m-grid-total-grand">${grandTotal}</div></div>
           ${columnKeys.map((k) => `<div class="m-grid-total-cell">${columnTotals[k]}</div>`).join("")}
-          <div class="m-grid-done-label">Cumplidos<div class="m-grid-done-grand">${grandDone}</div></div>
-          ${columnKeys.map((k) => `<div class="m-grid-done-cell${columnDone[k] === columnTotals[k] && columnTotals[k] > 0 ? " complete" : ""}">${columnDone[k]}</div>`).join("")}
+          ${state.mallaView !== "2027" ? `<div class="m-grid-done-label">Cumplidos<div class="m-grid-done-grand">${grandDone}</div></div>
+          ${columnKeys.map((k) => `<div class="m-grid-done-cell${columnDone[k] === columnTotals[k] && columnTotals[k] > 0 ? " complete" : ""}">${columnDone[k]}</div>`).join("")}` : ""}
         </div>
       </div>
+      ${
+        state.mallaView !== "2027"
+          ? `<div class="m-ingles-legend">*Antes de cursar Inglés Profesional 1 debe acreditar nivel de inglés B1. Esto se puede acreditar con alguna certificación externa o un test interno. Para los alumnos que se cambien a la malla 2027 también puede acreditarse con los cursos Inglés I + Inglés II (malla 2024).</div>`
+          : ""
+      }
     </div>`;
 
     html += `</main>
