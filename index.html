@@ -91,6 +91,8 @@
   .m-grid-scroll::-webkit-scrollbar-thumb { background: #D6D1CA; border-radius: 6px; }
   .m-grid-table { display: grid; grid-auto-rows: min-content; gap: 6px; padding: 10px; }
   .m-grid-corner { position: sticky; left: 0; background: #FFFFFF; z-index: 2; }
+  .m-grid-ciclo-header { background: #131E29; color: #FFFFFF; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; text-align: center; display: flex; align-items: center; justify-content: center; padding: 8px 4px; border-radius: 6px; border: 1.5px solid #131E29; }
+  .m-grid-ciclo-header.narrow { background: transparent; border-color: #FFFFFF; }
   .m-grid-sem-header { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 13px; color: #131E29; text-align: center; padding: 6px 4px; border-bottom: 2px solid #CE0019; }
   .m-grid-sem-header.narrow { writing-mode: vertical-rl; text-orientation: mixed; font-size: 11px; padding: 4px 2px; white-space: nowrap; }
   .m-grid-track-label { position: sticky; left: 0; background: #E7E2DC; z-index: 1; font-size: 11px; font-weight: 700; color: #415364; display: flex; flex-direction: column; justify-content: center; padding: 6px 8px; border-radius: 6px; line-height: 1.25; }
@@ -249,7 +251,7 @@
     6: [
       { id: "iaaplicada", name: "Inteligencia Artificial Aplicada", cred: 5, track: "analytics" },
       { id: "estrategnego", name: "Estrategia para los Negocios", cred: 5, track: "empresarial" },
-      { id: "ingles1", name: "Inglés Profesional 1", cred: 5, track: "ingles", note: "Requiere certificación de nivel B1 (acreditable con Inglés I + Inglés II)" },
+      { id: "ingles1", name: "Inglés Profesional 1", cred: 5, track: "ingles" },
       { id: "datastory", name: "Data Storytelling", cred: 4, track: "habilidades" },
     ],
     7: [
@@ -445,14 +447,14 @@
       { id: "old_antropo", name: "Antropología", code: "ADM1801", cred: 3, target: "antropo" },
       { id: "old_calc2", name: "Cálculo II", code: "MAD1201", cred: 5, target: "calc2" },
       { id: "old_contab2", name: "Contabilidad II", code: "ADM1204", cred: 5, target: "contab2" },
-      { id: "old_ingles1", name: "Inglés I", code: "ADM1012", cred: 3, target: "certificacion", note: "Junto con Inglés II, en conjunto acreditan nivel B1 (necesario para cursar Inglés Profesional 1)" },
+      { id: "old_ingles1", name: "Inglés I", code: "ADM1012", cred: 3, target: "pairedIngles1" },
       { id: "old_micro1", name: "Introducción a la Microeconomía", code: "ADM1203", cred: 5, target: "microecon" },
       { id: "old_peg1", name: "PEG 1", code: "—", cred: 3, target: "grandeslibros" },
     ],
     III: [
       { id: "old_teo1", name: "Teología I", code: "FRM1100", cred: 3, target: "feyrazon" },
       { id: "old_analfin", name: "Análisis Financiero", code: "ADM2130", cred: 5, target: "finanzas" },
-      { id: "old_ingles2", name: "Inglés II", code: "ADM2013", cred: 3, target: "certificacion", note: "Junto con Inglés I, en conjunto acreditan nivel B1 (necesario para cursar Inglés Profesional 1)" },
+      { id: "old_ingles2", name: "Inglés II", code: "ADM2013", cred: 3, target: "pairedIngles1" },
       { id: "old_optim", name: "Optimización", code: "ADM2111", cred: 5, target: "optim" },
       { id: "old_estad1", name: "Estadísticas I", code: "ADM2100", cred: 5, target: "probdat" },
       { id: "old_da2", name: "Data Analytics II", code: "ADM2122", cred: 5, target: "progia" },
@@ -477,7 +479,7 @@
     V: [
       { id: "old_econometria", name: "Econometría", code: "ADM3110", cred: 5, target: "econometria" },
       { id: "old_micro2", name: "Microeconomía II", code: "ECN3130", cred: 5, target: "electivo2" },
-      { id: "old_ingles3", name: "Inglés III", code: "ADM3030", cred: 3, target: "pairedIngles1" },
+      { id: "old_ingles3", name: "Inglés III", code: "ADM3030", cred: 3, target: "pairedIngles2" },
       {
         id: "old_macro2",
         name: "Macroeconomía II",
@@ -499,7 +501,7 @@
         cred: 5,
         target: { byMencion: { estrategianegocios: "en_gestionop" }, genericFallback: true },
       },
-      { id: "old_ingles4", name: "Inglés IV", code: "ADM3070", cred: 3, target: "pairedIngles1" },
+      { id: "old_ingles4", name: "Inglés IV", code: "ADM3070", cred: 3, target: "pairedIngles2" },
       { id: "old_da4", name: "Data Analytics IV", code: "ADM3220", cred: 5, target: "electivo1" },
       {
         id: "old_orgindustrial",
@@ -599,7 +601,7 @@
      HELPERS
      ============================================================ */
   function resolveTarget(target, mencionKey) {
-    if (!target || target === "nohomologable" || target === "certificacion" || target === "pairedOptativo" || target === "pairedIngles1" || target === "pairedPracticaProf") return null;
+    if (!target || target === "nohomologable" || target === "certificacion" || target === "pairedOptativo" || target === "pairedIngles1" || target === "pairedIngles2" || target === "pairedPracticaProf") return null;
     if (target === "genericFallback") return { generic: true };
     if (typeof target === "string") return { id: target };
     if (target.byMencion) {
@@ -816,10 +818,15 @@
     if (state.oldApproved["old_optpre1"] && state.oldApproved["old_optpre2"]) {
       genericSources.push("Optativo Pregrado I + II");
     }
-    // Inglés III + Inglés IV, en conjunto, convalidan Inglés Profesional I
-    if (state.oldApproved["old_ingles3"] && state.oldApproved["old_ingles4"]) {
+    // Inglés I + Inglés II, en conjunto, convalidan Inglés Profesional I
+    if (state.oldApproved["old_ingles1"] && state.oldApproved["old_ingles2"]) {
       convalidatedIds.add("ingles1");
-      convalidatedSource["ingles1"] = "Inglés III + Inglés IV";
+      convalidatedSource["ingles1"] = "Inglés I + Inglés II";
+    }
+    // Inglés III + Inglés IV, en conjunto, convalidan Inglés Profesional II
+    if (state.oldApproved["old_ingles3"] && state.oldApproved["old_ingles4"]) {
+      convalidatedIds.add("ingles2");
+      convalidatedSource["ingles2"] = "Inglés III + Inglés IV";
     }
     // Práctica Profesional (14 SCT) + un Optativo de Magíster (7 SCT), en conjunto, convalidan Práctica Profesional (21 SCT)
     const OPT_MAG_IDS = ["old_optmag1a", "old_optmag1e", "old_optmag2a", "old_optmag2e", "old_optmag3a", "old_optmag3e"];
@@ -1037,10 +1044,15 @@
     if (state.oldApproved["old_optpre1"] && state.oldApproved["old_optpre2"]) {
       genericSources.push("Optativo Pregrado I + II");
     }
-    // Inglés III + Inglés IV, en conjunto, convalidan Inglés Profesional I
-    if (state.oldApproved["old_ingles3"] && state.oldApproved["old_ingles4"]) {
+    // Inglés I + Inglés II, en conjunto, convalidan Inglés Profesional I
+    if (state.oldApproved["old_ingles1"] && state.oldApproved["old_ingles2"]) {
       convalidatedIds.add("ingles1");
-      convalidatedSource["ingles1"] = "Inglés III + Inglés IV";
+      convalidatedSource["ingles1"] = "Inglés I + Inglés II";
+    }
+    // Inglés III + Inglés IV, en conjunto, convalidan Inglés Profesional II
+    if (state.oldApproved["old_ingles3"] && state.oldApproved["old_ingles4"]) {
+      convalidatedIds.add("ingles2");
+      convalidatedSource["ingles2"] = "Inglés III + Inglés IV";
     }
     // Práctica Profesional (14 SCT) + un Optativo de Magíster (7 SCT), en conjunto, convalidan Práctica Profesional (21 SCT)
     const OPT_MAG_IDS = ["old_optmag1a", "old_optmag1e", "old_optmag2a", "old_optmag2e", "old_optmag3a", "old_optmag3e"];
@@ -1189,14 +1201,6 @@
             } else {
               hint = " · sin homologación";
             }
-          } else if (c.target === "certificacion") {
-            hint = " · acredita nivel de inglés";
-            if (c.id === "old_ingles1" || c.id === "old_ingles2") {
-              const bothChecked = !!state.oldApproved["old_ingles1"] && !!state.oldApproved["old_ingles2"];
-              if (bothChecked) noteOverride = "✓ Inglés I + II: nivel B1 acreditado";
-              else if (isChecked) noteOverride = "Falta el otro curso para acreditar B1 en conjunto";
-              else noteOverride = c.note;
-            }
           } else if (c.target === "pairedOptativo") {
             hint = " · electivo de especialidad (junto con el otro Optativo)";
             const bothChecked = !!state.oldApproved["old_optpre1"] && !!state.oldApproved["old_optpre2"];
@@ -1204,10 +1208,14 @@
             else if (isChecked) noteOverride = "Falta el otro Optativo — juntos convalidan solo 1 electivo";
           } else if (c.target === "pairedIngles1") {
             hint = " · Inglés Profesional I (junto con el otro Inglés)";
-            const otherId = c.id === "old_ingles3" ? "old_ingles4" : "old_ingles3";
-            const bothChecked = !!state.oldApproved["old_ingles3"] && !!state.oldApproved["old_ingles4"];
-            if (bothChecked) noteOverride = "✓ Inglés III + IV: convalida Inglés Profesional I";
+            const bothChecked = !!state.oldApproved["old_ingles1"] && !!state.oldApproved["old_ingles2"];
+            if (bothChecked) noteOverride = "✓ Inglés I + II: convalida Inglés Profesional I";
             else if (isChecked) noteOverride = "Falta el otro curso para convalidar Inglés Profesional I";
+          } else if (c.target === "pairedIngles2") {
+            hint = " · Inglés Profesional II (junto con el otro Inglés)";
+            const bothChecked = !!state.oldApproved["old_ingles3"] && !!state.oldApproved["old_ingles4"];
+            if (bothChecked) noteOverride = "✓ Inglés III + IV: convalida Inglés Profesional II";
+            else if (isChecked) noteOverride = "Falta el otro curso para convalidar Inglés Profesional II";
           } else if (c.target === "pairedPracticaProf") {
             hint = " · Práctica Profesional (junto con un Optativo de Magíster)";
             const anyOptMag = ["old_optmag1a", "old_optmag1e", "old_optmag2a", "old_optmag2e", "old_optmag3a", "old_optmag3e"].some((id) => state.oldApproved[id]);
@@ -1257,6 +1265,12 @@
       <div class="m-grid-scroll">
         <div class="m-grid-table" style="grid-template-columns: 170px ${columnKeys.map((k) => (k === "P" || k === "E" ? "56px" : k >= 5 && k <= 8 ? "160px" : "118px")).join(" ")};">
           <div class="m-grid-corner"></div>
+          <div class="m-grid-ciclo-header" style="grid-column: span 4;">CICLO BÁSICO</div>
+          <div class="m-grid-ciclo-header narrow"></div>
+          <div class="m-grid-ciclo-header" style="grid-column: span 4;">CICLO ESPECIALIZACIÓN</div>
+          <div class="m-grid-ciclo-header narrow"></div>
+          <div class="m-grid-ciclo-header" style="grid-column: span 2;">CICLO PROFESIONAL</div>
+          <div class="m-grid-corner"></div>
           ${columnKeys.map((k) => `<div class="m-grid-sem-header${k === "P" || k === "E" ? " narrow" : ""}">${k === "P" || k === "E" ? "" : "Sem. " + toRoman(k)}</div>`).join("")}
           ${GROUPS.map((group, gi) => {
             const prevSection = gi > 0 ? GROUPS[gi - 1].section : null;
@@ -1288,6 +1302,7 @@
                     const cardTypeClass = specNum ? " card-spec" : electivoMatch ? " card-electivo" : "";
                     const cardTypeColor = specNum ? "#CE0019" : electivoMatch ? "#131E29" : null;
                     const cardTypeStyle = cardTypeColor ? `;border-left-color:${cardTypeColor};border-left-width:3px` : "";
+                    const computedNote = course.id === "ingles1" ? (state.mallaView === "2027" ? "Requiere certificación B1" : null) : course.note;
                     if (isNarrowCol) {
                       return `
                       <button type="button" class="m-grid-card narrow${cardTypeClass}" data-new-id="${course.id}" data-editable="${editable ? "1" : "0"}"
@@ -1303,7 +1318,7 @@
                         <span class="m-grid-card-name">${displayNameHtml}</span>
                         ${state.mallaView !== "2027" ? `<span class="m-status-pill" style="background:${status === "pendiente" ? "transparent" : colors.pill};border-color:${colors.pill};color:${status === "pendiente" ? colors.text : "#fff"}">${STATUS_LABEL[status]}</span>` : ""}
                       </div>
-                      ${course.note && !(specNum && state.mallaView !== "2025") ? `<div class="m-grid-card-note">${esc(course.note)}</div>` : ""}
+                      ${computedNote && !(specNum && state.mallaView !== "2025") ? `<div class="m-grid-card-note">${esc(computedNote)}</div>` : ""}
                       ${sourceNote}
                       <div class="m-grid-card-meta"><span>${course.cred} SCT</span></div>
                     </button>`;
@@ -1320,11 +1335,6 @@
           ${columnKeys.map((k) => `<div class="m-grid-done-cell${columnDone[k] === columnTotals[k] && columnTotals[k] > 0 ? " complete" : ""}">${columnDone[k]}</div>`).join("")}` : ""}
         </div>
       </div>
-      ${
-        state.mallaView !== "2027"
-          ? `<div class="m-ingles-legend">*Antes de cursar Inglés Profesional 1 debe acreditar nivel de inglés B1. Esto se puede acreditar con alguna certificación externa o un test interno. Para los alumnos que se cambien a la malla 2027 también puede acreditarse con los cursos Inglés I + Inglés II (malla 2024).</div>`
-          : ""
-      }
     </div>`;
 
     html += `</main>
