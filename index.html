@@ -283,7 +283,7 @@
     macrofinanzas: {
       label: "Macroeconomía y Finanzas",
       5: [
-        { id: "mf_macrorealcrec", name: "Macroeconomía Real y Crecimiento", cred: 5, track: "discA", specNum: 1, note: "(*) Cohorte 2025: cursar Política Económica en su reemplazo" },
+        { id: "mf_macrorealcrec", name: "Macroeconomía Real y Crecimiento", cred: 5, track: "discA", specNum: 1, note: "(*) Cohorte 2024 y 2025: cursar Política Económica en su reemplazo" },
         { id: "mf_finscorp", name: "Finanzas Corporativas", cred: 5, track: "discB", specNum: 2 },
       ],
       6: [
@@ -303,7 +303,7 @@
     economia: {
       label: "Economía",
       5: [
-        { id: "ec_macrorealcrec", name: "Macroeconomía Real y Crecimiento", cred: 5, track: "discA", specNum: 1, note: "(*) Cohorte 2025: cursar Banca y Ciclos Económicos en su reemplazo" },
+        { id: "ec_macrorealcrec", name: "Macroeconomía Real y Crecimiento", cred: 5, track: "discA", specNum: 1, note: "(*) Cohorte 2024 y 2025: cursar Banca y Ciclos Económicos en su reemplazo" },
         { id: "ec_orgindustrial", name: "Organización Industrial", cred: 5, track: "discB", specNum: 2 },
       ],
       6: [
@@ -374,55 +374,68 @@
   const TRANSICION_BY_ID = {
     // --- Economía ---
     ec_macrorealcrec: { rec2025: 8 },
-    ec_topmicro: { rec2025: 7 },
-    ec_equilibrio: { rec2025: 5 },
-    ec_macromon: { rec2025: 6 },
+    ec_topmicro: { rec2025: 7, rec2024: 8 },
+    ec_equilibrio: { rec2025: 5, rec2024: 7 },
+    ec_infcausal: { rec2024: 7 },
+    ec_macromon: { rec2025: 6, rec2024: 5 },
+    ec_orgindustrial: { rec2024: 6 },
     // --- Estrategia y Negocios ---
     en_orgdigital: { rec2025: 8 },
     en_poderinfl: { rec2025: 7 },
-    en_controlestrat: { rec2025: 7 },
-    en_disenocambio: { rec2025: 6 },
-    en_gestionop: { rec2025: 5 },
+    en_controlestrat: { rec2025: 7, rec2024: 8 },
+    en_disenocambio: { rec2025: 6, rec2024: 7 },
+    en_innovacion: { rec2024: 7 },
+    en_gestionop: { rec2025: 5, rec2024: 6 },
+    en_gestiontal: { rec2024: 4 },
     // --- Macroeconomía y Finanzas ---
     mf_bancaciclos: { rec2025: 8 },
     mf_macrorealcrec: { rec2025: 7 },
-    mf_teorinv: { rec2025: 7 },
+    mf_teorinv: { rec2025: 7, rec2024: 8 },
     mf_macromon: { rec2025: 6 },
-    mf_analfin: { rec2025: 5 },
+    mf_analfin: { rec2025: 5, rec2024: 7 },
+    mf_metcuant: { rec2024: 7 },
     mf_finscorp: { rec2025: 4 },
     // --- Marketing y Data Analytics ---
     mk_consumerbeh: { rec2025: 8 },
     mk_research: { rec2025: 7 },
-    mk_mktdigital: { rec2025: 6 },
-    mk_estratventas: { rec2025: 5 },
-    mk_comintegradas: { rec2025: 5 },
+    mk_mktdigital: { rec2025: 6, rec2024: 8 },
+    mk_estratventas: { rec2025: 5, rec2024: 7 },
+    mk_comintegradas: { rec2025: 5, rec2024: 7 },
+    mk_modelosdec: { rec2024: 8 },
+    mk_metcuant: { rec2024: 7 },
+    actformcomp: { rec2024: 6 },
+    insercionlab: { rec2024: { macrofinanzas: 9, economia: 9, marketing: 10, estrategianegocios: 9 } },
     // --- Cursos comunes (solo aplica si aún no está convalidado) ---
-    storytelling: { rec2025: 7, rec2026: 6, requiereNoConvalidado: true },
-    teologia: { rec2025: 7, rec2026: 6, requiereNoConvalidado: true },
-    minor3: { rec2025: 7, requiereNoConvalidado: true },
-    minor2: { rec2025: 6, requiereNoConvalidado: true },
-    penglobal: { rec2025: 6, requiereNoConvalidado: true },
-    propmarca: { rec2025: 5, rec2026: 3, requiereNoConvalidado: true },
-    contab1: { rec2025: 1, rec2026: 1, requiereNoConvalidado: true },
-    mktg1: { rec2025: 4, requiereNoConvalidado: true },
+    storytelling: { rec2025: 7, rec2026: 6, rec2024: 7, requiereNoConvalidado: true },
+    teologia: { rec2025: 7, rec2026: 6, rec2024: 5, requiereNoConvalidado: true },
+    ingles1: { rec2024: 6, rec2025: 3 },
+    ingles2: { rec2024: 6 },
+    minor3: { rec2025: 7, rec2024: 9, requiereNoConvalidado: true },
+    minor2: { rec2025: 6, rec2024: 5, requiereNoConvalidado: true },
+    penglobal: { rec2025: 6, rec2024: 8, requiereNoConvalidado: true },
+    propmarca: { rec2025: 5, rec2026: 3, rec2024: 9, requiereNoConvalidado: true },
+    contab1: { rec2025: 1, rec2026: 1, rec2024: 2, requiereNoConvalidado: true },
+    mktg1: { rec2025: 4, rec2024: 3, requiereNoConvalidado: true },
     macroecon: { rec2025: 4, requiereNoConvalidado: true },
-    finanzas: { rec2025: 3, requiereNoConvalidado: true },
-    algebra: { rec2025: 2, rec2026: 2, requiereNoConvalidado: true },
-    optim: { rec2025: 3, requiereNoConvalidado: true },
-    penscrit: { rec2025: 1, rec2026: 1, requiereNoConvalidado: true },
+    finanzas: { rec2025: 3, rec2024: 4, requiereNoConvalidado: true },
+    topecon: { rec2024: 3, requiereNoConvalidado: true },
+    algebra: { rec2025: 2, rec2026: 2, rec2024: 3, requiereNoConvalidado: true },
+    optim: { rec2025: 3, rec2024: 4, requiereNoConvalidado: true },
+    penscrit: { rec2025: 1, rec2026: 1, rec2024: 2, requiereNoConvalidado: true },
     contab2: { rec2025: 2, rec2026: 2, requiereNoConvalidado: true },
-    grandeslibros: { rec2025: 2, rec2026: 2, requiereNoConvalidado: true },
-    antropo: { rec2025: 2, rec2026: 2, requiereNoConvalidado: true },
-    estrategnego: { rec2025: 5 },
-    electivo3: { rec2025: { macrofinanzas: 8, economia: 4, marketing: 4, estrategianegocios: 4 }, rec2026: 8, requiereNoConvalidado: true },
-    electivo1: { rec2025: { macrofinanzas: 5, economia: 6, marketing: 6, estrategianegocios: 6 }, requiereNoConvalidado: true },
-    electivo2: { rec2025: { macrofinanzas: 6, economia: 8, marketing: 8, estrategianegocios: 8 }, rec2026: 8, requiereNoConvalidado: true },
-    electivo4: { rec2025: 1, rec2026: 1, requiereNoConvalidado: true },
-    progia: { rec2025: 3, rec2026: 3, requiereNoConvalidado: true },
-    feyrazon: { rec2025: 3, rec2026: 4, requiereNoConvalidado: true },
-    evbasdat: { rec2025: 4, rec2026: 5, requiereNoConvalidado: true },
-    iaaplicada: { rec2025: 8, rec2026: 7, requiereNoConvalidado: true },
-    datastory: { rec2025: 8, rec2026: 8, requiereNoConvalidado: true },
+    grandeslibros: { rec2025: 2, rec2026: 2, rec2024: 3, requiereNoConvalidado: true },
+    antropo: { rec2025: 2, rec2026: 2, rec2024: 1, requiereNoConvalidado: true },
+    estrategnego: { rec2025: 5, rec2024: { macrofinanzas: 8, economia: 8, marketing: 9, estrategianegocios: 7 } },
+    actualidadint: { rec2024: { macrofinanzas: 7, economia: 7, marketing: 7, estrategianegocios: 8 } },
+    electivo3: { rec2025: { macrofinanzas: 8, economia: 4, marketing: 4, estrategianegocios: 4 }, rec2026: 8, rec2024: { macrofinanzas: 5, estrategianegocios: 4 }, requiereNoConvalidado: true },
+    electivo1: { rec2025: { macrofinanzas: 5, economia: 6, marketing: 6, estrategianegocios: 6 }, rec2024: { estrategianegocios: 5, marketing: 5 }, requiereNoConvalidado: true },
+    electivo2: { rec2025: { macrofinanzas: 6, economia: 8, marketing: 8, estrategianegocios: 8 }, rec2026: 8, rec2024: { economia: 5, marketing: 5, estrategianegocios: 5 }, requiereNoConvalidado: true },
+    electivo4: { rec2025: 1, rec2026: 1, rec2024: { macrofinanzas: 3, economia: 3, marketing: 3, estrategianegocios: 3 }, requiereNoConvalidado: true },
+    progia: { rec2025: 3, rec2026: 3, rec2024: 1, requiereNoConvalidado: true },
+    feyrazon: { rec2025: 3, rec2026: 4, rec2024: 2, requiereNoConvalidado: true },
+    evbasdat: { rec2025: 4, rec2026: 5, rec2024: 2, requiereNoConvalidado: true },
+    iaaplicada: { rec2025: 8, rec2026: 7, rec2024: 7, requiereNoConvalidado: true },
+    datastory: { rec2025: 8, rec2026: 8, rec2024: 8, requiereNoConvalidado: true },
   };
 
   // Numeración oficial "Especialización I..VIII": impares = línea discA, pares = línea discB
@@ -510,7 +523,7 @@
         cred: 5,
         target: { byMencion: { economia: "ec_orgindustrial" }, genericFallback: true },
       },
-      { id: "old_prodincentivos", name: "Productividad e Incentivos", code: "ADM3240", cred: 5, target: "genericFallback", note: "Sin mención específica asociada" },
+      { id: "old_prodincentivos", name: "Productividad e Incentivos", code: "ADM3240", cred: 5, target: { byMencion: { estrategianegocios: "en_gestiontal" }, genericFallback: true } },
     ],
     VII: [
       { id: "old_derechoempresa", name: "Derecho de la Empresa", code: "ADM4150", cred: 5, target: "derechoempresa" },
@@ -520,7 +533,7 @@
         name: "Dirección de Personas",
         code: "ADM4130",
         cred: 5,
-        target: { byMencion: { estrategianegocios: "en_gestiontal" }, genericFallback: true },
+        target: "nohomologable",
       },
       {
         id: "old_mktg2",
@@ -620,7 +633,8 @@
     return {};
   }
   function applyDefaultForView(view) {
-    const groupsToMark = view === "2025" ? ["I", "II", "III", "IV"] : view === "2026" ? ["I", "II"] : [];
+    const groupsToMark =
+      view === "2024" ? ["I", "II", "III", "IV", "V", "VI"] : view === "2025" ? ["I", "II", "III", "IV"] : view === "2026" ? ["I", "II"] : [];
     const next = {};
     groupsToMark.forEach((g) => {
       (OLD_MALLA[g] || []).forEach((c) => {
@@ -814,9 +828,17 @@
         }
       }
     });
-    // Optativo Pregrado I + II, juntos, convalidan un único Electivo de Especialidad
+    // Optativo Pregrado I y/o II convalidan Actividades de Formación
+    // Complementaria (ya no convalidan Electivo de Especialidad).
     if (state.oldApproved["old_optpre1"] && state.oldApproved["old_optpre2"]) {
-      genericSources.push("Optativo Pregrado I + II");
+      convalidatedIds.add("actformcomp");
+      convalidatedSource["actformcomp"] = "Optativo Pregrado I + II";
+    } else if (state.oldApproved["old_optpre1"]) {
+      convalidatedIds.add("actformcomp");
+      convalidatedSource["actformcomp"] = "Optativo Pregrado I";
+    } else if (state.oldApproved["old_optpre2"]) {
+      convalidatedIds.add("actformcomp");
+      convalidatedSource["actformcomp"] = "Optativo Pregrado II";
     }
     // Inglés I + Inglés II, en conjunto, convalidan Inglés Profesional I
     if (state.oldApproved["old_ingles1"] && state.oldApproved["old_ingles2"]) {
@@ -1040,9 +1062,17 @@
         }
       }
     });
-    // Optativo Pregrado I + II, juntos, convalidan un único Electivo de Especialidad
+    // Optativo Pregrado I y/o II convalidan Actividades de Formación
+    // Complementaria (ya no convalidan Electivo de Especialidad).
     if (state.oldApproved["old_optpre1"] && state.oldApproved["old_optpre2"]) {
-      genericSources.push("Optativo Pregrado I + II");
+      convalidatedIds.add("actformcomp");
+      convalidatedSource["actformcomp"] = "Optativo Pregrado I + II";
+    } else if (state.oldApproved["old_optpre1"]) {
+      convalidatedIds.add("actformcomp");
+      convalidatedSource["actformcomp"] = "Optativo Pregrado I";
+    } else if (state.oldApproved["old_optpre2"]) {
+      convalidatedIds.add("actformcomp");
+      convalidatedSource["actformcomp"] = "Optativo Pregrado II";
     }
     // Inglés I + Inglés II, en conjunto, convalidan Inglés Profesional I
     if (state.oldApproved["old_ingles1"] && state.oldApproved["old_ingles2"]) {
@@ -1084,8 +1114,18 @@
       const trans = TRANSICION_BY_ID[course.id];
       if (!trans) return col;
       if (trans.excludeMencion && trans.excludeMencion.includes(mencionKey)) return col;
-      let rec = state.mallaView === "2025" ? trans.rec2025 : trans.rec2026;
-      if (rec && typeof rec === "object") rec = rec[mencionKey];
+      const resolve = (v) => (v === undefined ? undefined : typeof v === "object" ? v[mencionKey] : v);
+      let rec;
+      if (state.mallaView === "2024") {
+        rec = resolve(trans.rec2024);
+        if (rec === undefined) rec = resolve(trans.rec2025);
+      } else if (state.mallaView === "2025") {
+        rec = resolve(trans.rec2025);
+      } else if (state.mallaView === "2026") {
+        rec = resolve(trans.rec2026);
+      } else {
+        rec = null;
+      }
       if (!rec) return col;
       return rec;
     }
@@ -1108,7 +1148,7 @@
     const progressPct = totalCredits ? Math.round((doneCredits / totalCredits) * 100) : 0;
     const oldApprovedCount = Object.values(state.oldApproved).filter(Boolean).length;
     const oldTotalCount = allOldCourses().length;
-    const columnKeys = [1, 2, 3, 4, "P", 5, 6, 7, 8, "E", 9, 10];
+    const columnKeys = state.mallaView === "2024" ? [1, 2, 3, 4, "P", 5, 6, 7, 8, 9, "E", 10] : [1, 2, 3, 4, "P", 5, 6, 7, 8, "E", 9, 10];
 
     /* ---------- HTML: header ---------- */
     let html = `
@@ -1133,6 +1173,7 @@
 
           <div class="m-malla-tabs">
             <button type="button" class="m-malla-tab${state.mallaView === "2027" ? " active" : ""}" data-malla-view="2027">Malla 2027</button>
+            <button type="button" class="m-malla-tab${state.mallaView === "2024" ? " active" : ""}" data-malla-view="2024">Malla Transición 2024</button>
             <button type="button" class="m-malla-tab${state.mallaView === "2025" ? " active" : ""}" data-malla-view="2025">Malla Transición 2025</button>
             <button type="button" class="m-malla-tab${state.mallaView === "2026" ? " active" : ""}" data-malla-view="2026">Malla Transición 2026</button>
           </div>
@@ -1202,10 +1243,8 @@
               hint = " · sin homologación";
             }
           } else if (c.target === "pairedOptativo") {
-            hint = " · electivo de especialidad (junto con el otro Optativo)";
-            const bothChecked = !!state.oldApproved["old_optpre1"] && !!state.oldApproved["old_optpre2"];
-            if (bothChecked) noteOverride = "✓ Optativo I + II: convalida 1 Electivo de Especialidad";
-            else if (isChecked) noteOverride = "Falta el otro Optativo — juntos convalidan solo 1 electivo";
+            hint = " · convalida Actividades de Formación Complementaria";
+            if (isChecked) noteOverride = "✓ Convalida 3 SCT de Actividades de Formación Complementaria";
           } else if (c.target === "pairedIngles1") {
             hint = " · Inglés Profesional I (junto con el otro Inglés)";
             const bothChecked = !!state.oldApproved["old_ingles1"] && !!state.oldApproved["old_ingles2"];
@@ -1318,7 +1357,7 @@
                         <span class="m-grid-card-name">${displayNameHtml}</span>
                         ${state.mallaView !== "2027" ? `<span class="m-status-pill" style="background:${status === "pendiente" ? "transparent" : colors.pill};border-color:${colors.pill};color:${status === "pendiente" ? colors.text : "#fff"}">${STATUS_LABEL[status]}</span>` : ""}
                       </div>
-                      ${computedNote && !(specNum && state.mallaView !== "2025") ? `<div class="m-grid-card-note">${esc(computedNote)}</div>` : ""}
+                      ${computedNote && !(specNum && state.mallaView !== "2025" && state.mallaView !== "2024") ? `<div class="m-grid-card-note">${esc(computedNote)}</div>` : ""}
                       ${sourceNote}
                       <div class="m-grid-card-meta"><span>${course.cred} SCT</span></div>
                     </button>`;
