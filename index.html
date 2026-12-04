@@ -33,6 +33,7 @@
   .m-controlbar { background: #243746; border-bottom: 1px solid rgba(255,255,255,0.08); }
   .m-controlbar-inner { max-width: none; margin: 0; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
   .m-mencion-label { display: flex; align-items: center; gap: 10px; color: #E7E2DC; font-size: 13px; font-weight: 600; }
+  .m-showall-label { display: flex; align-items: center; gap: 6px; color: #E7E2DC; font-size: 13px; font-weight: 600; cursor: pointer; }
   .m-select { background: #FFFFFF; color: #131E29; border: none; border-radius: 6px; padding: 8px 12px; font-size: 14px; font-weight: 600; cursor: pointer; }
   .m-malla-tabs { display: flex; gap: 4px; background: rgba(255,255,255,0.08); padding: 3px; border-radius: 8px; }
   .m-malla-tab { font-size: 12px; font-weight: 600; background: transparent; border: none; color: #B9C2CB; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
@@ -56,6 +57,8 @@
   .m-split.compact { padding: 0 6px 0 6px; max-width: 100%; }
   .m-old-panel { flex: 0 0 330px; max-width: 330px; background: #E7E2DC; border: 1px solid #D6D1CA; border-radius: 10px; padding: 16px 14px; }
   .m-new-panel { flex: 1 1 auto; min-width: 0; }
+  .m-allmenciones-row { display: flex; flex-direction: row; gap: 20px; overflow-x: auto; align-items: flex-start; }
+  .m-allmenciones-row .m-new-panel { flex: 0 0 auto; min-width: 900px; }
   .m-panel-heading { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 18px; color: #131E29; margin-bottom: 12px; }
   .m-panel-heading-sub { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 14px; color: #415364; }
   .m-fallback-note { font-size: 11px; color: #243746; background: #E7E2DC; border: 1px solid #D6D1CA; border-radius: 6px; padding: 6px 8px; margin-bottom: 10px; line-height: 1.4; }
@@ -373,9 +376,11 @@
   // no tiene el curso ya convalidado desde la malla actual (cursos comunes).
   const TRANSICION_BY_ID = {
     // --- Economía ---
-    ec_macrorealcrec: { rec2025: 8 },
+    ec_macrorealcrec: { rec2025: 8, rec2024: 8 },
     ec_topmicro: { rec2025: 7, rec2024: 8 },
-    ec_equilibrio: { rec2025: 5, rec2024: 7 },
+    ec_equilibrio: { rec2025: 7, rec2024: 8 },
+    ec_competencia: { rec2025: 5 },
+    ec_politeco: { rec2024: 7 },
     ec_infcausal: { rec2024: 7 },
     ec_macromon: { rec2025: 6, rec2024: 5 },
     ec_orgindustrial: { rec2024: 6 },
@@ -412,8 +417,8 @@
     ingles2: { rec2024: 6 },
     minor3: { rec2025: 7, rec2024: 9, requiereNoConvalidado: true },
     minor2: { rec2025: 6, rec2024: 5, requiereNoConvalidado: true },
-    penglobal: { rec2025: 6, rec2024: 8, requiereNoConvalidado: true },
-    propmarca: { rec2025: 5, rec2026: 3, rec2024: 9, requiereNoConvalidado: true },
+    penglobal: { rec2025: 5, rec2024: 8, rec2026: 3, requiereNoConvalidado: true },
+    propmarca: { rec2025: 6, rec2026: 4, rec2024: 9, requiereNoConvalidado: true },
     contab1: { rec2025: 1, rec2026: 1, rec2024: 2, requiereNoConvalidado: true },
     mktg1: { rec2025: 4, rec2024: 3, requiereNoConvalidado: true },
     macroecon: { rec2025: 4, requiereNoConvalidado: true },
@@ -1278,28 +1283,58 @@
     }
 
     /* ---------- malla nueva ---------- */
-    const columnTotals = {};
-    const columnDone = {};
-    columnKeys.forEach((k) => {
-      columnTotals[k] = 0;
-      columnDone[k] = 0;
-    });
-    GROUPS.forEach((g) => {
+    function buildNewPanelHtml(mk) {
+      const conv = computeConvalidation(mk);
+      const convalidatedSource = conv.convalidatedSource;
+      const getNewStatus = conv.getNewStatus;
+
+      function remapColFor(course, col) {
+        if (state.mallaView === "2027") return col;
+        const trans = TRANSICION_BY_ID[course.id];
+        if (!trans) return col;
+        if (trans.excludeMencion && trans.excludeMencion.includes(mk)) return col;
+        const resolve = (v) => (v === undefined ? undefined : typeof v === "object" ? v[mk] : v);
+        let rec;
+        if (state.mallaView === "2024") {
+          rec = resolve(trans.rec2024);
+          if (rec === undefined) rec = resolve(trans.rec2025);
+        } else if (state.mallaView === "2025") {
+          rec = resolve(trans.rec2025);
+        } else if (state.mallaView === "2026") {
+          rec = resolve(trans.rec2026);
+        } else {
+          rec = null;
+        }
+        if (!rec) return col;
+        return rec;
+      }
+
+      const mkSemesters = buildNewSemesters(mk);
+      const mkGrid = buildGrid(mkSemesters, remapColFor);
+
+      const columnTotals = {};
+      const columnDone = {};
       columnKeys.forEach((k) => {
-        const courses = grid[g.id][k] || [];
-        courses.forEach((course) => {
-          if (course.spacer) return;
-          columnTotals[k] += course.cred;
-          const st = getNewStatus(course.id);
-          if (st === "aprobado" || st === "convalidado") columnDone[k] += course.cred;
+        columnTotals[k] = 0;
+        columnDone[k] = 0;
+      });
+      GROUPS.forEach((g) => {
+        columnKeys.forEach((k) => {
+          const courses = mkGrid[g.id][k] || [];
+          courses.forEach((course) => {
+            if (course.spacer) return;
+            columnTotals[k] += course.cred;
+            const st = getNewStatus(course.id);
+            if (st === "aprobado" || st === "convalidado") columnDone[k] += course.cred;
+          });
         });
       });
-    });
-    // sumar Práctica Operativa y Examen de Grado (ya incluidos en el grid vía 'P'/'E')
-    const grandTotal = columnKeys.reduce((a, k) => a + columnTotals[k], 0);
-    const grandDone = columnKeys.reduce((a, k) => a + columnDone[k], 0);
+      const grandTotal = columnKeys.reduce((a, k) => a + columnTotals[k], 0);
+      const grandDone = columnKeys.reduce((a, k) => a + columnDone[k], 0);
+      const grid = mkGrid;
+      const mencionKey = mk;
 
-    html += `<div class="m-new-panel">
+      return `<div class="m-new-panel">
       <div class="m-panel-heading">${state.mallaView === "2027" ? "Malla nueva 2027" : `Malla de Transición Cohorte ${state.mallaView}`} <span class="m-panel-heading-sub">· ${esc(MENCIONES[mencionKey].label)}</span></div>
       <div class="m-grid-scroll">
         <div class="m-grid-table" style="grid-template-columns: 170px ${columnKeys.map((k) => (k === "P" || k === "E" ? "56px" : k >= 5 && k <= 8 ? "160px" : "118px")).join(" ")};">
@@ -1330,18 +1365,26 @@
                     const editable = false;
                     const colors = STATUS_COLORS[status];
                     const specNum = course.specNum || null;
+                    const effectiveName =
+                      course.id === "mf_macrorealcrec" && (state.mallaView === "2024" || state.mallaView === "2025")
+                        ? "Política Económica"
+                        : course.id === "ec_macrorealcrec" && (state.mallaView === "2024" || state.mallaView === "2025")
+                        ? "Banca y Ciclos Económicos"
+                        : course.name;
                     const electivoMatch = /^Electivo de Especialidad (\d+)$/.exec(course.name);
                     const displayNameHtml = specNum
-                      ? `Especialización ${toRoman(specNum)}<br><span class="m-grid-card-specname">${esc(course.name)}</span>`
+                      ? `Especialización ${toRoman(specNum)}<br><span class="m-grid-card-specname">${esc(effectiveName)}</span>`
                       : electivoMatch
                       ? `Electivo de Especialidad<br><span class="m-grid-card-specname">${esc(electivoMatch[1])}</span>`
-                      : esc(course.name);
-                    const displayNamePlain = specNum ? `Especialización ${toRoman(specNum)} (${course.name})` : course.name;
+                      : esc(effectiveName);
+                    const displayNamePlain = specNum ? `Especialización ${toRoman(specNum)} (${effectiveName})` : effectiveName;
                     const sourceNote = status === "convalidado" && convalidatedSource[course.id] ? `<div class="m-grid-card-source">(${esc(convalidatedSource[course.id])})</div>` : "";
                     const cardTypeClass = specNum ? " card-spec" : electivoMatch ? " card-electivo" : "";
                     const cardTypeColor = specNum ? "#CE0019" : electivoMatch ? "#131E29" : null;
                     const cardTypeStyle = cardTypeColor ? `;border-left-color:${cardTypeColor};border-left-width:3px` : "";
-                    const computedNote = course.id === "ingles1" ? (state.mallaView === "2027" ? "Requiere certificación B1" : null) : course.note;
+                    const computedNote = course.id === "ingles1" ? (state.mallaView === "2027" ? "Requiere certificación B1" : null)
+                      : (course.id === "ec_macrorealcrec" || course.id === "mf_macrorealcrec") && (state.mallaView === "2024" || state.mallaView === "2025") ? null
+                      : course.note;
                     if (isNarrowCol) {
                       return `
                       <button type="button" class="m-grid-card narrow${cardTypeClass}" data-new-id="${course.id}" data-editable="${editable ? "1" : "0"}"
@@ -1375,6 +1418,9 @@
         </div>
       </div>
     </div>`;
+    }
+
+    html += buildNewPanelHtml(state.mencionKey);
 
     html += `</main>
       <footer class="m-footer">
